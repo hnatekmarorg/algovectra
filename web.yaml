@@ -23,7 +23,7 @@ metadata:
   name: algovectra-web
   namespace: default
   annotations:
-    app.algovectra.com/source-revision: e4e28721a2a7038079e09e9e5b24d5227d0846cc
+    app.algovectra.com/source-revision: db400b2d5b2e4eddaedb49a9193db001c4be75b4
 spec:
   replicas: 1
   selector:
@@ -44,7 +44,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: docker.io/algovectra/runpod-inference@sha256:4c3cc0cccb243cc4b9c5b5951451d5c601a3e1a087dfa7bef53d79d88af1e685
+          image: docker.io/algovectra/runpod-inference@sha256:f7d798fa56814fd4041d79e11a72d82ceff5647e705b6d0d56e1d8b79e59dd3d
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
