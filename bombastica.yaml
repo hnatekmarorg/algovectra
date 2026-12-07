@@ -184,13 +184,15 @@ spec:
         - name: dockerhub
       containers:
         - name: bombastica-admin
-          image: algovectra/runpod-inference:admin-0.0.160
+          image: algovectra/runpod-inference:admin-0.0.162
           imagePullPolicy: IfNotPresent
           env:
             - name: VITE_BACKEND_URL
               value: https://bombastica-api.algovectra.com/
             - name: BACKEND_URL
               value: https://bombastica-api.algovectra.com/
+            - name: STATION_APP
+              value: orders
           envFrom:
             - secretRef:
                 name: config
