@@ -36,12 +36,30 @@ spec:
   ports:
     - {name: http, port: 80, targetPort: http}
 ---
+apiVersion: configuration.konghq.com/v1
+kind: KongPlugin
+metadata:
+  name: pcp-web-noindex
+  namespace: pcp-pooltechnika-prod
+  annotations:
+    kubernetes.io/ingress.class: kong
+# PCP is the configurator app, not a public site: keep it out of search engines.
+# Same header as product-configuration-platform#455, set at the edge so it
+# applies before that release reaches production. "add" skips responses that
+# already carry the header, so the two never duplicate.
+plugin: response-transformer
+config:
+  add:
+    headers:
+      - "X-Robots-Tag:noindex, nofollow"
+---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: pcp-web
   namespace: pcp-pooltechnika-prod
   annotations:
+    konghq.com/plugins: pcp-web-noindex
     konghq.com/https-redirect-status-code: "308"
     konghq.com/preserve-host: "true"
     konghq.com/protocols: https
