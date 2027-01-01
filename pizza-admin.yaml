@@ -20,7 +20,7 @@ spec:
         - name: dockerhub
       containers:
         - name: pizza-admin
-          image: algovectra/runpod-inference:admin-0.0.174
+          image: algovectra/runpod-inference:admin-0.0.175
           imagePullPolicy: IfNotPresent
           env:
             - name: VITE_BACKEND_URL
